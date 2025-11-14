@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cloud Bus Pass System</title>
+    <style>
+        /* ==== Global Styles ==== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", "Segoe UI", sans-serif;
+            background: linear-gradient(160deg, #e0f7ff, #ffffff);
+            background-attachment: fixed;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+
+        /* ==== Header ==== */
+        header {
+            background: linear-gradient(135deg, #0078ff, #00c6ff);
+            padding: 25px;
+            text-align: center;
+            font-size: 30px;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+
+        /* ==== Main Container ==== */
+        .container {
+            text-align: center;
+            margin-top: 120px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .container h2 {
+            font-size: 28px;
+            color: #004e92;
+            margin-bottom: 15px;
+        }
+
+        .container p {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        /* ==== Buttons ==== */
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 14px 35px;
+            font-size: 18px;
+            color: white;
+            background: linear-gradient(135deg, #0078ff, #00b4db);
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 120, 255, 0.3);
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #00b4db, #0078ff);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 120, 255, 0.4);
+        }
+
+        /* ==== Floating Cloud Effect ==== */
+        .cloud {
+            position: absolute;
+            background: rgba(173, 216, 255, 0.8);
+            border-radius: 50%;
+            box-shadow:
+                60px 30px 80px rgba(173, 216, 255, 0.7),
+                120px 40px 100px rgba(173, 216, 255, 0.6),
+                180px 60px 120px rgba(173, 216, 255, 0.5);
+            animation: floatClouds 60s linear infinite;
+            filter: blur(1px);
+        }
+
+        .cloud1 { width: 200px; height: 60px; top: 100px; left: -250px; animation-delay: 0s; animation-duration: 45s; }
+        .cloud2 { width: 250px; height: 70px; top: 220px; left: -350px; animation-delay: 5s; animation-duration: 60s; }
+        .cloud3 { width: 180px; height: 50px; top: 30px; left: -200px; animation-delay: 10s; animation-duration: 50s; }
+         .cloud4 { width: 180px; height: 50px; top: 420px; left: -350px; animation-delay: 10s; animation-duration: 50s; }
+        .cloud5 { width: 180px; height: 50px; top: 520px; left: -200px; animation-delay: 10s; animation-duration: 50s; }
+
+        @keyframes floatClouds {
+            from { transform: translateX(0); opacity: 0.9; }
+            to { transform: translateX(120vw); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==== Features Section ==== */
+        .features {
+            margin-top: 100px;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, #f0f9ff, #ffffff);
+            text-align: center;
+        }
+
+        .features h3 {
+            font-size: 26px;
+            color: #004e92;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feature-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .feature {
+            background: white;
+            width: 250px;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 120, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 120, 255, 0.25);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            color: #0078ff;
+            margin-bottom: 10px;
+        }
+
+        .feature h4 {
+            color: #004e92;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* ==== Footer ==== */
+        footer {
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0, 120, 255, 0.1);
+            color: #004e92;
+            padding: 12px;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        footer a {
+            color: #0078ff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    ☁️ Cloud Bus Pass System 🚌
+</header>
+
+<!-- Floating Clouds for background effect -->
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+<div class="cloud cloud3"></div>
+<div class="cloud cloud4"></div>
+<div class="cloud cloud5"></div>
+<!-- Main Welcome Section -->
+<div class="container">
+    <h2>Welcome to Cloud-Based Bus Pass Management System</h2>
+    <p>Apply, renew, and manage your bus passes online — anytime, anywhere!</p>
+
+    <a th:href="@{/register}" class="btn">User Register</a>
+    <a th:href="@{/login}" class="btn">User Login</a>
+    <a th:href="@{/admin/dashboard}" class="btn">Admin Dashboard</a>
+</div>
+
+<!-- Features Section -->
+<section class="features">
+    <h3>Our Key Features</h3>
+    <div class="feature-grid">
+        <div class="feature">
+            <div class="feature-icon">🧾</div>
+            <h4>Online Pass Application</h4>
+            <p>Apply for a new bus pass from anywhere using your online account with simple steps.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">🔄</div>
+            <h4>Easy Renewal</h4>
+            <p>Renew your existing bus pass in seconds without visiting any office.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">☁️</div>
+            <h4>Cloud-Based Storage</h4>
+            <p>All user data and passes are securely stored in the cloud for instant access anytime.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">💳</div>
+            <h4>Secure Online Payment</h4>
+            <p>Pay securely for your passes through integrated digital payment gateways.</p>
+        </div>
+
+        <div class="feature">
+            <div class="feature-icon">📱</div>
+            <h4>Mobile Friendly</h4>
+            <p>Access and manage your passes easily through mobile devices with responsive design.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    &copy; 2025 Cloud Bus Pass System | Developed by <a href="#">Akash Rauniyar</a>
+</footer>
+
+</body>
+</html>

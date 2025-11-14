@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>All Bus Passes</title>
+  <style>
+    body { font-family: Arial; background:#f0f4f8; margin:0; padding:0;}
+    .container { width:800px; margin:60px auto; background:white; border-radius:12px; padding:30px; box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+    h2 { text-align:center; color:#333; margin-bottom:20px;}
+    table { width:100%; border-collapse: collapse; }
+    th, td { padding:10px; border:1px solid #ccc; text-align:center; }
+    th { background:#0078ff; color:white; }
+    button { padding:5px 10px; border:none; border-radius:4px; cursor:pointer; margin:2px; }
+    .approve { background:green; color:white; }
+    .reject { background:red; color:white; }
+    a { text-decoration:none; color:#0078ff; }
+    a:hover { color:#005fcc; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>All Bus Passes</h2>
+  <table>
+    <thead>
+    <tr>
+      <th><ul>User</ul></th>
+      <th><ul>Route</ul></th>
+      <th><ul>Start</ul></th><th><ul>End</ul></th><th><ul>Status</ul></th><th><ul>Action</ul></th>
+<!--      <th>Start</th>-->
+<!--      <th>End</th>-->
+<!--      <th>Status</th>-->
+<!--      <th>Action</th>-->
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${passes}">
+      <td th:text="${p.user.name}"></td>
+      <td th:text="${p.route.startPoint} + ' → ' + ${p.route.endPoint}"></td>
+      <td th:text="${p.startDate}"></td>
+      <td th:text="${p.endDate}"></td>
+      <td th:text="${p.status}"></td>
+      <td>
+        <form th:action="@{/pass/updateStatus}" method="post">
+          <input type="hidden" name="passId" th:value="${p.id}">
+          <button type="submit" name="status" value="APPROVED" class="approve">Approve</button>
+          <button type="submit" name="status" value="REJECTED" class="reject">Reject</button>
+        </form>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+  <p><a th:href="@{/admin/dashboard}">Back to Dashboard</a></p>
+</div>
+</body>
+</html>

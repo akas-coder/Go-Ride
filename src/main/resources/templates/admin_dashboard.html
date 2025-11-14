@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Cloud Bus Pass System</title>
+    <style>
+        /* ==== Cloud-Based Admin Dashboard ==== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #c2e9fb 0%, #a1c4fd 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* ==== Floating Cloud Animation ==== */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 60s linear infinite;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+        .cloud1 { width: 200px; height: 60px; top: 100px; left: -200px; animation-delay: 0s; }
+        .cloud2 { width: 250px; height: 70px; top: 250px; left: -250px; animation-delay: 20s; }
+        .cloud3 { width: 180px; height: 50px; top: 400px; left: -180px; animation-delay: 40s; }
+
+        @keyframes float {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(120vw); }
+        }
+
+        /* ==== Main Container ==== */
+        .container {
+            width: 600px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            z-index: 10;
+        }
+
+        h2 {
+            color: #0078ff;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        p.subtitle {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        /* ==== Buttons ==== */
+        a.btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #0078ff, #00c6ff);
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            margin: 10px;
+            font-size: 17px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 10px rgba(0, 120, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        a.btn:hover {
+            background: linear-gradient(135deg, #005fcc, #00aaff);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 120, 255, 0.5);
+        }
+
+        /* ==== Features Section ==== */
+        .features {
+            margin-top: 35px;
+        }
+
+        .features h3 {
+            color: #005fcc;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .features li {
+            margin: 8px 0;
+            background: rgba(0, 120, 255, 0.1);
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 20px;
+        }
+
+        /* ==== Footer ==== */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 15px 10px;
+            font-size: 15px;
+            background: rgba(0, 0, 0, 0.1);
+            color: #fff;
+            width: 100%;
+        }
+
+        footer a {
+            color: #fff;
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            color: #dbeafe;
+        }
+    </style>
+</head>
+
+<body>
+<!-- Floating Clouds -->
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+<div class="cloud cloud3"></div>
+
+<!-- Admin Container -->
+<div class="container">
+    <h2>☁️ Welcome Admin 👨‍💼</h2>
+    <p class="subtitle">Manage routes, verify passes, and monitor the system efficiently from your cloud dashboard.</p>
+
+    <a th:href="@{/routes/admin}" class="btn">🛣️ Manage Routes</a>
+    <a th:href="@{/pass/admin}" class="btn">📋 View All Passes</a>
+    <a th:href="@{/logout}" class="btn">🚪 Logout</a>
+
+    <div class="features">
+        <h3>✨ Admin Features</h3>
+        <ul>
+            <li>Route Management</li>
+            <li>Secure Pass Verification</li>
+            <li>Analytics Dashboard</li>
+            <li>Cloud Backup Support</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    &copy; 2025 Cloud Bus Pass System | Developed by <strong>Akash Rauniyar</strong> <br>
+    🌐 Visit my GitHub: <a href="https://github.com/akas-coder" target="_blank">github.com/akas-coder</a>
+</footer>
+</body>
+</html>

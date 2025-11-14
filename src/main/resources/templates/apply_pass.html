@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Apply Bus Pass</title>
+    <style>
+        body { font-family: Arial; background:#f0f4f8; margin:0; padding:0;}
+        .container { width:400px; margin:60px auto; background:white; border-radius:12px; padding:30px; box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+        h2 { text-align:center; color:#333; }
+        .form-group { margin-bottom:15px; }
+        label { display:block; font-weight:bold; margin-bottom:5px; }
+        input, select { width:100%; padding:8px; border:1px solid #ccc; border-radius:6px; }
+        .btn { width:100%; padding:10px; background:#0078ff; color:white; border:none; border-radius:6px; cursor:pointer; }
+        .btn:hover { background:#005fcc; }
+        a { text-decoration:none; color:#0078ff; }
+        a:hover { color:#005fcc; }
+        .message { color:green; text-align:center; margin-bottom:10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Apply for Bus Pass</h2>
+    <div th:if="${message}" class="message" th:text="${message}"></div>
+    <form th:action="@{/pass/apply}" method="post">
+        <div class="form-group">
+            <label for="route">Select Route</label>
+            <select id="route" name="routeId" required>
+                <option th:each="r : ${routes}" th:value="${r.id}" th:text="${r.startPoint} + ' → ' + ${r.endPoint}"></option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="start">Start Date</label>
+            <input type="date" id="start" name="startDate" required>
+        </div>
+        <div class="form-group">
+            <label for="end">End Date</label>
+            <input type="date" id="end" name="endDate" required>
+        </div>
+        <button type="submit" class="btn">Apply Pass</button>
+    </form>
+    <p><a th:href="@{/user/dashboard}">Back to Dashboard</a></p>
+</div>
+</body>
+</html>
